@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2b"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="رفيقي">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"><title>رفيقي الصحي</title>
+</head>
+<body>
+<header class="appbar">
+ <div class="brandmark">ر</div><div class="brand"><b>رفيقي الصحي</b><small>مساحتك اليومية للعافية</small></div>
+ <button id="export" class="roundbtn" title="نسخة احتياطية">⇩</button>
+</header>
+<main>
+<section id="home" class="screen active">
+ <div class="welcome">
+  <div class="eyebrow">مساء الخير ✦</div><h1 id="greeting">خطوة صغيرة تكفي اليوم.</h1>
+  <p id="motivation">لا تحتاج إلى يوم مثالي. اختر شيئاً واحداً لطيفاً لنفسك.</p>
+  <div class="welcome-foot"><span>🌿 روتين مرن، بدون ضغط</span><span id="todayLabel"></span></div>
+ </div>
+ <div class="section-title"><div><small>نظرة سريعة</small><h2>يومك باختصار</h2></div><button class="linkbtn" data-go="habits">تعديل البيانات ←</button></div>
+ <div class="metrics">
+  <article class="metric"><div class="metric-top"><span>🚶 الخطوات</span><span class="metric-dot"></span></div><strong id="homeSteps">—</strong><small>خطوة مسجلة</small></article>
+  <article class="metric"><div class="metric-top"><span>💧 الماء</span><span class="metric-dot blue"></span></div><strong id="homeWater">0</strong><small>أكواب اليوم</small><button class="micro" id="quickWater">+ أضف كوب</button></article>
+  <article class="metric"><div class="metric-top"><span>😴 النوم</span><span class="metric-dot purple"></span></div><strong id="homeSleep">—</strong><small>ساعة مسجلة</small></article>
+  <article class="metric"><div class="metric-top"><span>✨ العادات</span><span class="metric-dot gold"></span></div><strong id="homeHabits">0/3</strong><small>عادات أنجزتها</small></article>
+ </div>
+ <div class="section-title"><div><small>متابعة لطيفة</small><h2>تحليلات الأسبوع</h2></div><span class="tag">آخر 7 أيام</span></div>
+ <div class="chart-grid">
+  <article class="surface"><div class="chart-head"><b>الماء</b><span>💧</span></div><canvas id="waterChart" height="118"></canvas></article>
+  <article class="surface"><div class="chart-head"><b>النوم</b><span>🌙</span></div><canvas id="sleepChart" height="118"></canvas></article>
+  <article class="surface wide"><div class="chart-head"><b>النشاط المسجل</b><span>🏃</span></div><canvas id="activityChart" height="118"></canvas></article>
+ </div>
+ <div class="section-title"><div><small>خطوتك التالية</small><h2>اختصارات سريعة</h2></div></div>
+ <div class="shortcuts">
+  <button data-go="food"><span>📸</span><b>صوّر وجبتك</b><small>تحليل وملاحظات</small></button>
+  <button data-go="gym"><span>🏋️</span><b>أضف جهازاً</b><small>صورة وشرح</small></button>
+  <button data-go="activity"><span>🗓️</span><b>خطة نشاط</b><small>بيت أو نادي</small></button>
+  <button data-go="devices"><span>⌚</span><b>ربط أجهزتي</b><small>Apple / Fitbit / Huawei</small></button>
+ </div>
+ <article class="surface weeknote"><div><b>ملخصك هذا الأسبوع</b><p id="weekSummary">سجّل بعض التفاصيل لتظهر لك صورة أسبوعك.</p></div><span>✦</span></article>
+</section>
+
+<section id="food" class="screen">
+ <div class="pagehead"><div class="eyebrow">سجل الطعام</div><h1>وجباتك 🍽️</h1><p>صوّر الوجبة أو اكتبها، وأضف ملاحظتك الخاصة.</p></div>
+ <article class="surface uploadbox">
+  <div class="upload-icon">📷</div><h2>ارفع صورة الطعام</h2><p>اختر صورة من هاتفك أو التقط صورة جديدة. سيحاول المساعد وصف المكونات والأفكار المتنوعة.</p>
+  <label class="uploadbtn">اختيار صورة الطعام<input id="foodFile" type="file" accept="image/*" capture="environment"></label>
+  <div id="foodPreview" class="preview hidden"></div>
+  <label>اسم الوجبة (اختياري)</label><input id="foodName" placeholder="مثلاً: غداء اليوم">
+  <label>ملاحظاتك</label><textarea id="foodNote" placeholder="اكتب المكونات التي تعرفها أو أي ملاحظة..."></textarea>
+  <div class="buttonrow"><button id="analyzeFood" class="primary" disabled>✨ حلّل الصورة بالذكاء الاصطناعي</button><button id="saveFood" class="secondary" disabled>حفظ في السجل</button></div>
+  <p class="hint">التحليل تقديري وقد يخطئ في تحديد المكونات. لا يستخدم لحساب سعرات أو تشخيص حالة صحية.</p>
+  <div id="foodResult" class="result hidden"></div>
+ </article>
+ <div class="section-title"><div><small>أرشيفك الشخصي</small><h2>الوجبات المسجلة</h2></div><span class="tag" id="mealCount">0 وجبة</span></div>
+ <div id="mealGallery" class="gallery empty">ستظهر صور وجباتك المحفوظة هنا.</div>
+</section>
+
+<section id="gym" class="screen">
+ <div class="pagehead"><div class="eyebrow">مكتبة الأجهزة</div><h1>أجهزتك وتمارينك 🏋️</h1><p>صوّر الجهاز مرة، واحفظ صورته. افتح بطاقته لاحقاً ليستخدمها المساعد كمرجع بصري.</p></div>
+ <article class="surface uploadbox">
+  <div class="upload-icon">📷</div><h2>أضف صورة جهاز</h2>
+  <label class="uploadbtn">التقط / اختر صورة الجهاز<input id="gearFile" type="file" accept="image/*" capture="environment"></label>
+  <div id="gearPreview" class="preview hidden"></div>
+  <label>اسم اختياري للجهاز</label><input id="gearName" placeholder="اتركه فارغاً إذا لا تعرف اسمه">
+  <label>ملاحظاتك أو المكان</label><textarea id="gearNote" placeholder="مثلاً: في نادي الجامعة، أو الجهاز بجانب جهاز المشي..."></textarea>
+  <button id="saveGear" class="primary" disabled>حفظ صورة الجهاز</button>
+  <p class="hint">بعد الحفظ افتح صورة الجهاز واضغط «عرّفني عليه» ليحلله المساعد من الصورة المحفوظة.</p>
+ </article>
+ <div class="section-title"><div><small>صورك المحفوظة</small><h2>مكتبة الأجهزة</h2></div><span class="tag" id="gearCount">0 جهاز</span></div>
+ <div id="gearGallery" class="gallery empty">لم تضف أجهزة بعد.</div>
+</section>
+
+<section id="activity" class="screen">
+ <div class="pagehead"><div class="eyebrow">الحركة والروتين</div><h1>خطة نشاطك 🗓️</h1><p>اختر مكان التمرين، وعدّل الأسبوع حسب وقتك وطاقتك.</p></div>
+ <div class="choicebar"><button class="choice active" data-place="home">🏠 أتمرن بالبيت</button><button class="choice" data-place="gym">🏢 أتمرن بالنادي</button></div>
+ <article class="surface"><div class="between"><h2 id="planTitle">خطة البيت</h2><span class="tag">مرنة</span></div><p class="hint" id="planDesc">أنشطة منزلية بسيطة، دون الحاجة إلى معدات.</p><div id="planCards" class="plan-cards"></div><div class="buttonrow"><button id="missedDay" class="secondary">فاتني يوم / كنت مسافراً</button><button id="resetWeek" class="ghost">إعادة ترتيب</button></div><p id="planMsg" class="hint"></p></article>
+ <article class="surface"><h2>سجّل نشاطاً</h2><label>النشاط</label><input id="activityName" placeholder="مشي، دراجة، تمارين منزلية..."><label>المدة بالدقائق (اختياري)</label><input id="activityMinutes" type="number" min="1" max="300" placeholder="مثلاً 20"><button id="saveActivity" class="primary full">حفظ النشاط</button></article>
+ <article class="surface timer-card"><div class="timer-label">مؤقت الاستراحة</div><div id="timer" class="timer">01:30</div><div class="timer-track"><div id="timerBar"></div></div><div class="buttonrow centered"><button id="timerStart" class="primary">ابدأ</button><button id="timerPause" class="secondary">إيقاف مؤقت</button><button id="timerReset" class="ghost">إعادة</button></div><div class="timer-presets"><button data-secs="30">30 ثانية</button><button data-secs="60">1 دقيقة</button><button data-secs="90" class="active">90 ثانية</button><button data-secs="120">2 دقيقة</button></div></article>
+</section>
+
+<section id="habits" class="screen">
+ <div class="pagehead"><div class="eyebrow">روتينك اليومي</div><h1>عاداتك 🌱</h1><p>سجّل ما يناسبك. هذه مؤشرات متابعة وليست اختبارات نجاح أو فشل.</p></div>
+ <article class="surface habitrow"><div><b>💧 الماء</b><small>عدد الأكواب التي شربتها اليوم</small></div><div class="counter"><button id="waterMinus">−</button><strong id="waterCount">0</strong><button id="waterPlus">+</button></div></article>
+ <article class="surface">
+  <h2>الحركة والنوم</h2><label>الخطوات (إدخال يدوي حالياً)</label><input id="stepsInput" type="number" min="0" placeholder="عدد الخطوات">
+  <label>ساعات النوم</label><input id="sleepInput" type="number" min="0" max="24" step=".5" placeholder="مثلاً 7.5">
+  <label>ملاحظة اليوم</label><textarea id="dayNote" placeholder="كيف كان يومك؟"></textarea>
+  <button id="saveHabits" class="primary full">حفظ بيانات اليوم</button>
+ </article>
+ <article class="surface"><h2>عادات صغيرة</h2><div id="habitChecks" class="checklist"></div><p class="hint">يمكنك تحديد العادات التي قمت بها اليوم، دون الحاجة إلى إكمالها كلها.</p></article>
+</section>
+
+<section id="devices" class="screen">
+ <div class="pagehead"><div class="eyebrow">الاتصالات والمزامنة</div><h1>ربط أجهزتي ⌚</h1><p>اختر جهازك واتبع الدليل. ستظهر حالة الربط بوضوح؛ لا نعتبره متصلاً إلا بعد وجود تكامل فعلي.</p></div>
+ <div class="connection-card"><div class="device-icon">🍎</div><div class="device-main"><h2>Apple Health</h2><p>تطبيق الصحة على iPhone وApple Watch</p><span class="status manual">دليل الربط</span></div><button class="secondary" data-guide="apple">شرح الربط</button></div>
+ <div class="connection-card"><div class="device-icon">⌚</div><div class="device-main"><h2>Fitbit</h2><p>أجهزة Fitbit وتطبيق Fitbit</p><span class="status manual">يحتاج تكامل OAuth</span></div><button class="secondary" data-guide="fitbit">شرح الربط</button></div>
+ <div class="connection-card"><div class="device-icon">⌚</div><div class="device-main"><h2>Huawei Health</h2><p>ساعة أو سوار Huawei</p><span class="status manual">يحتاج Health Kit / وسيط</span></div><button class="secondary" data-guide="huawei">شرح الربط</button></div>
+ <div id="deviceGuide" class="surface guide hidden"><button id="closeGuide" class="close">×</button><div id="guideContent"></div></div>
+ <article class="surface"><h2>ماذا عن بيانات الخطوات؟</h2><p>حالياً التطبيق يسمح بإدخال الخطوات يدوياً. نسخة PWA في Safari لا تملك صلاحية مباشرة لقراءة قاعدة Apple Health أو Huawei Health. لذلك لن نعرض رقماً على أنه متزامن تلقائياً. يمكن تطوير تكامل حقيقي لاحقاً عبر تطبيق iOS أصلي أو خدمة وسيطة مع موافقتك.</p></article>
+ <article class="surface"><h2>نقل بياناتك عند تغيير الهاتف</h2><ol><li>من التطبيق القديم افتح «التحليلات والبيانات» ثم صدّر نسخة احتياطية.</li><li>انقل ملف JSON إلى الهاتف الجديد.</li><li>افتح رفيقي على الهاتف الجديد ثم «استيراد نسخة» واختر الملف.</li><li>إذا غيّرت رابط المساعد الذكي، أدخله من إعدادات المساعد مرة أخرى.</li></ol></article>
+</section>
+
+<section id="coach" class="screen">
+ <div class="pagehead"><div class="eyebrow">مساعدك الذكي</div><h1>اسأل رفيقي ✨</h1><p>اسأل عن وجبة أو جهاز محفوظ أو ترتيب نشاطك.</p></div>
+ <article class="surface">
+  <div class="ai-state"><span id="aiStatus" class="status manual">المساعد المحلي</span><button id="openSettings" class="linkbtn">إعداد الاتصال</button></div>
+  <div class="quickprompts"><button class="chip" data-prompt="ساعدني أرتب نشاطاً منزلياً خفيفاً لهذا اليوم.">نشاط بالبيت</button><button class="chip" data-prompt="اقترح وجبة متنوعة من مكونات بسيطة.">فكرة وجبة</button><button class="chip" data-prompt="كيف أرجع لروتيني بعد أسبوع مزدحم؟">أسبوع مزدحم</button></div>
+  <div id="chatLog" class="chatlog"><div class="bubble bot">أهلاً! اكتب سؤالك أو اختر صورة من صفحات الطعام والأجهزة لتحليلها.</div></div>
+  <textarea id="chatInput" placeholder="اكتب سؤالك هنا..."></textarea><button id="sendChat" class="primary full">إرسال الرسالة</button>
+  <details id="aiSettings" class="settings"><summary>إعداد الاتصال الذكي (مرة واحدة)</summary><p class="hint">الصق رابط Cloudflare Worker الذي أعددته. لا تضع مفتاح Gemini في هذا الحقل.</p><label>رابط Worker</label><input id="workerUrl" type="url" placeholder="https://اسم-الخدمة.workers.dev"><button id="saveWorker" class="secondary full">حفظ رابط الاتصال</button><p class="hint">تعليمات الإعداد موجودة في ملف README داخل ZIP.</p></details>
+ </article>
+</section>
+
+<section id="data" class="screen">
+ <div class="pagehead"><div class="eyebrow">ملفاتك وخصوصيتك</div><h1>البيانات والنسخ الاحتياطي</h1><p>بياناتك محفوظة محلياً على هذا المتصفح.</p></div>
+ <article class="surface"><h2>نسخة احتياطية</h2><p class="hint">تتضمن النسخة سجلاتك والصور المضغوطة التي حفظتها داخل التطبيق.</p><button id="export2" class="primary full">تصدير نسخة JSON</button><label class="uploadbtn">استيراد نسخة JSON<input id="importFile" type="file" accept="application/json"></label><button id="clearAll" class="danger full">حذف كل البيانات</button></article>
+ <article class="surface"><h2>مهم تعرف</h2><p>لا يوجد حساب سحابي أو مزامنة تلقائية بين الأجهزة في هذه النسخة. لا تشارك رابط المساعد أو ملف النسخة الاحتياطية مع الآخرين.</p></article>
+</section>
+</main>
+<nav class="bottomnav">
+ <button class="navitem active" data-tab="home"><span>⌂</span><small>الرئيسية</small></button>
+ <button class="navitem" data-tab="food"><span>🍽</span><small>الوجبات</small></button>
+ <button class="navitem" data-tab="gym"><span>🏋</span><small>الأجهزة</small></button>
+ <button class="navitem" data-tab="activity"><span>◷</span><small>النشاط</small></button>
+ <button class="navitem" data-tab="devices"><span>⌚</span><small>الربط</small></button>
+ <button class="navitem" data-tab="coach"><span>✦</span><small>المساعد</small></button>
+</nav>
+<footer><button data-go="data" class="footerlink">البيانات والخصوصية</button> · رفيقي الصحي</footer>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
