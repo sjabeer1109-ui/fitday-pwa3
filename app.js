@@ -118,3 +118,16 @@ document.querySelector("#clearAll").onclick=()=>{if(confirm("هل تريد حذ�
 render();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 window.addEventListener("resize",drawCharts);
+(function syncFromAppleShortcut() {
+  const params = new URLSearchParams(window.location.search);
+  const steps = params.get("steps");
+  const sleep = params.get("sleep");
+  if (!steps && !sleep) return;
+  const x = day();
+  if (steps) x.steps = String(Math.round(Number(steps)));
+  if (sleep) x.sleep = String(Number(sleep).toFixed(1));
+  save();
+  window.history.replaceState({}, document.title, window.location.pathname);
+  toast(`تمت مزامنة: الخطوات (${x.steps || "—"}) · النوم (${x.sleep || "—"} س)`);
+})();
+
